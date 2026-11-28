@@ -114,7 +114,7 @@ export function ChannelAvailabilityEditor(props: { disabled?: boolean }) {
                       <Trash2 className='size-4' />
                     </Button>
                   </div>
-                  <div className='grid gap-3 sm:grid-cols-4'>
+                  <div className='grid gap-3 sm:grid-cols-3'>
                     <label className='flex flex-col gap-1 text-xs'>
                       {t('Timezone')}
                       <Input
@@ -166,40 +166,41 @@ export function ChannelAvailabilityEditor(props: { disabled?: boolean }) {
                         }
                       />
                     </label>
-                    <div className='flex flex-col gap-1 text-xs'>
-                      {t('Weekdays')}
-                      <ToggleGroup
-                        type='multiple'
-                        variant='outline'
-                        size='sm'
-                        disabled={props.disabled}
-                        value={window.weekdays.map(String)}
-                        onValueChange={(values) =>
-                          update(
-                            windows.map((item, itemIndex) =>
-                              itemIndex === index
-                                ? {
-                                    ...item,
-                                    weekdays: values
-                                      .map(Number)
-                                      .sort((a, b) => a - b),
-                                  }
-                                : item
-                            )
+                  </div>
+                  <div className='flex flex-col gap-1 text-xs'>
+                    <span>{t('Weekdays')}</span>
+                    <ToggleGroup
+                      aria-label={t('Weekdays')}
+                      type='multiple'
+                      variant='outline'
+                      size='sm'
+                      disabled={props.disabled}
+                      value={window.weekdays.map(String)}
+                      onValueChange={(values) =>
+                        update(
+                          windows.map((item, itemIndex) =>
+                            itemIndex === index
+                              ? {
+                                  ...item,
+                                  weekdays: values
+                                    .map(Number)
+                                    .sort((a, b) => a - b),
+                                }
+                              : item
                           )
-                        }
-                      >
-                        {WEEKDAY_ORDER.map((weekday) => (
-                          <ToggleGroupItem
-                            key={weekday}
-                            value={String(weekday)}
-                            aria-label={t(WEEKDAY_LABELS[weekday])}
-                          >
-                            {t(WEEKDAY_LABELS[weekday])}
-                          </ToggleGroupItem>
-                        ))}
-                      </ToggleGroup>
-                    </div>
+                        )
+                      }
+                    >
+                      {WEEKDAY_ORDER.map((weekday) => (
+                        <ToggleGroupItem
+                          key={weekday}
+                          value={String(weekday)}
+                          aria-label={t(WEEKDAY_LABELS[weekday])}
+                        >
+                          {t(WEEKDAY_LABELS[weekday])}
+                        </ToggleGroupItem>
+                      ))}
+                    </ToggleGroup>
                   </div>
                 </div>
               ))}
@@ -209,8 +210,7 @@ export function ChannelAvailabilityEditor(props: { disabled?: boolean }) {
                   variant='outline'
                   size='sm'
                   disabled={
-                    props.disabled ||
-                    windows.length >= MAX_AVAILABILITY_WINDOWS
+                    props.disabled || windows.length >= MAX_AVAILABILITY_WINDOWS
                   }
                   onClick={() =>
                     update([...windows, createAvailabilityWindow()])
